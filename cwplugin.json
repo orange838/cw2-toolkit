@@ -1,0 +1,12 @@
+{
+  "id": "com.orange838.toolkit",
+  "name": "橙子工具箱",
+  "version": "0.1.0",
+  "api_version": "~=0.7.0",
+  "entry": "main.py",
+  "author": "orange838",
+  "license": "PolyForm Noncommercial 1.0.0",
+  "description": "个人使用的 Class Widgets 2 功能合集：可插拔的功能模块 + 统一的设置界面，第一版提供「关于」页验证架构。",
+  "readme": "README.md",
+  "icon": "icon.png"
+}
