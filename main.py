@@ -50,6 +50,17 @@ class ToolkitConfig(ConfigBaseModel):
     modules: dict[str, bool] = {}
     last_module: str = ""
 
+    # 「浮窗固定右上角」模块（pin_top_right）自己的设置项；模块通过
+    # plugin.toolkit_config 读取、plugin.save_toolkit_config() 保存。
+    pin_margin: int = 24          # 距离屏幕上/右边缘的像素
+    pin_settle_ms: int = 500      # 浮窗位置停止变化多久后才拉回（毫秒）
+
+
+    # 「插件广场下载加速」模块（plaza_accel）自己的设置项
+    plaza_connections: int = 4        # 并行分块下载的并发连接数（1~8）
+    plaza_use_mirrors: bool = True    # 是否把 github.com 下载链接改写为镜像
+    plaza_custom_mirrors: str = ""    # 自定义镜像，每行一个（前缀型或域名替换型）
+
 
 class WidgetBackend(QObject):
     """小组件的只读后端（QML 侧通过 ``backend`` 访问）。"""
@@ -307,6 +318,16 @@ class Plugin(CW2Plugin):
         self._config.last_module = module_id
         self._save_config()
         self.lastModuleChanged.emit()
+
+    # ================================================================ 模块读写插件配置
+    @property
+    def toolkit_config(self) -> ToolkitConfig:
+        """模块读取/修改插件级配置的入口（不经过 QML）。"""
+        return self._config
+
+    def save_toolkit_config(self) -> None:
+        """模块改完配置后调用，统一走插件壳的保存入口。"""
+        self._save_config()
 
     # ================================================================ 小组件数据
     def status_snapshot(self) -> dict[str, Any]:

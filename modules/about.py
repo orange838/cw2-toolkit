@@ -48,7 +48,7 @@ class AboutModule(ToolkitModule):
             "name": meta.get("name") or "橙子工具箱",
             "version": meta.get("version") or "0.0.0",
             "author": meta.get("author") or "orange838",
-            "license": meta.get("license") or "PolyForm Noncommercial 1.0.0",
+            "license": meta.get("license") or "MIT",
             "description": meta.get("description") or "",
             "apiVersion": meta.get("api_version") or UNKNOWN,
             "cw2Version": self._cw2_version(),

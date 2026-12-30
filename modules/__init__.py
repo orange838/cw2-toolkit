@@ -20,9 +20,31 @@ from __future__ import annotations
 
 from .about import AboutModule
 from .base import ModuleSpec, ToolkitModule
+from .pin_top_right import PinTopRightModule
+from .plaza_accel import PlazaAccelModule
 
 MODULE_SPECS: list[ModuleSpec] = [
-    # 固定页面：关于（不出现在开关列表里，永远加载）
+    # 可开关功能：浮窗固定右上角（只作用于浮窗，普通/迷你模式不受影响）
+    ModuleSpec(
+        id="pin_top_right",
+        name="浮窗固定右上角",
+        description="浮窗被通知推走或拖走后，自动拉回屏幕右上角",
+        icon="ic_fluent_location_20_regular",
+        default_enabled=True,
+        panel="modules/pin_top_right.qml",
+        factory=PinTopRightModule,
+    ),
+    # 可开关功能：插件广场下载加速（镜像 + 多连接分块）
+    ModuleSpec(
+        id="plaza_accel",
+        name="插件广场下载加速",
+        description="插件广场下载走 GitHub 镜像加速，并支持多连接分块下载",
+        icon="ic_fluent_cloud_download_20_regular",
+        default_enabled=True,
+        panel="modules/plaza_accel.qml",
+        factory=PlazaAccelModule,
+    ),
+    # 固定页面：关于（放最下面；不出现在开关列表里，永远加载）
     ModuleSpec(
         id="about",
         name="关于",

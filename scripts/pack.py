@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist"
 
 # 这些前缀 / 文件名不随包发布
-DROP_PREFIXES = ("_dev/", ".github/", "__pycache__/", "scripts/")
+DROP_PREFIXES = ("_dev/", ".github/", "__pycache__/", "scripts/", "_tmpcheck/")
 DROP_EXACT = {".gitignore"}
 
 
