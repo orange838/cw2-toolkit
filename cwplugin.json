@@ -8,5 +8,6 @@
   "license": "MIT",
   "description": "个人使用的 Class Widgets 2 功能合集：可插拔的功能模块 + 统一的设置界面；包含「关于」「浮窗固定右上角」与「插件广场下载加速」。",
   "readme": "README.md",
-  "icon": "icon.png"
+  "icon": "icon.png",
+  "url": "https://github.com/orange838/cw2-toolkit"
 }
