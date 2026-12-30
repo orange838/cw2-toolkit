@@ -1,7 +1,7 @@
 {
   "id": "com.orange838.toolkit",
   "name": "橙子工具箱",
-  "version": "0.3.0",
+  "version": "0.2.0",
   "api_version": "~=0.7.0",
   "entry": "main.py",
   "author": "orange838",

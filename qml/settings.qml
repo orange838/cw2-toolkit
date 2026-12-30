@@ -59,6 +59,9 @@ PluginPage {
         } catch (e) {
             list = []
         }
+        // 先清空再赋新数组：Repeater 在模型变化时才会重建委托，
+        // 保证开关被点击后自动失效的 checked 绑定能按最新 enabled 重新生效。
+        page.modules = []
         page.modules = list
 
         if (list.length === 0) {
@@ -77,6 +80,20 @@ PluginPage {
         page.syncCurrent()
         if (backend && backend.setLastModule)
             backend.setLastModule(moduleId)
+    }
+
+    // 切换模块开关：交给后端启停并写配置；后端返回失败时重载列表回滚开关状态
+    function toggleModule(moduleId, enabled) {
+        if (!backend || !backend.setModuleEnabled)
+            return
+        var ok = false
+        try {
+            ok = !!backend.setModuleEnabled(moduleId, enabled)
+        } catch (e) {
+            ok = false
+        }
+        if (!ok)
+            page.reload()
     }
 
     function syncCurrent() {
@@ -149,6 +166,7 @@ PluginPage {
                             anchors.right: parent.right
                             anchors.margins: 6
                             spacing: 10
+                            opacity: (modelData.switchable && !modelData.enabled) ? 0.55 : 1.0
 
                             Icon {
                                 name: modelData.icon || ""
@@ -180,6 +198,15 @@ PluginPage {
                                     elide: Text.ElideRight
                                     visible: text.length > 0
                                 }
+                            }
+
+                            // 每个可开关功能都有独立开关（关于是固定页，不显示开关）
+                            Switch {
+                                visible: !!modelData.switchable
+                                enabled: !!modelData.switchable
+                                checked: !!modelData.enabled
+                                Layout.alignment: Qt.AlignVCenter
+                                onToggled: page.toggleModule(modelData.id, checked)
                             }
                         }
                     }

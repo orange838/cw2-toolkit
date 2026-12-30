@@ -33,7 +33,7 @@ LOG_PREFIX = "[toolkit][core] "
 
 # 插件目录在 sys.path 里，包名 `modules` 偏通用：万一被别的插件抢先注册，
 # 这里会立刻暴露出来，而不是等到模块行为诡异才查。
-if Path(getattr(_modules_pkg, "__file__", "") or "").resolve().parent != ROOT:
+if Path(getattr(_modules_pkg, "__file__", "") or "").resolve().parent.parent != ROOT:
     logger.warning(
         LOG_PREFIX + "modules 包被其它插件占用（{}），本插件功能可能异常",
         getattr(_modules_pkg, "__file__", "?"),
